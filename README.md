@@ -1,40 +1,52 @@
-# FitCheck
+# <img src="icons/48.png" width="32" alt=""> JobFitCheck
 
-Chrome extension that compares a job posting with your resume, so you can decide whether to apply before spending time on it.
+Chrome extension that compares a job posting with your resume, so you can decide whether to apply before spending time on it. All screenshots use made-up data.
 
-## Why
-Job seekers lose hours on postings that do not fit. FitCheck screens a job in one click, shows the gaps honestly and tracks what happens next.
+## 1. Analyse a job
+Open a job posting and click the JobFitCheck icon.
 
-## Who it is for
-Job seekers, mainly in IT infrastructure and cloud. Other fields need their skills added under "Extra skills" or in `engine.js`.
+<img src="docs/popup.png" width="400" alt="Popup with score, verdict, reasons and key fields">
 
-## How it works
-1. Reads the job text from the open page.
-2. Finds skills from a built-in list and checks your resume for evidence of each.
-3. Scores it and gives a verdict: Apply, Stretch, Verify or Skip.
-4. Saves jobs to a tracker with follow-ups, interview rates, a learning plan and Excel (CSV) export.
+| Part | What it tells you |
+|---|---|
+| Score ring | How much of the job's skill list your resume covers |
+| Verdict | **Apply**: no blocker found. **Stretch**: skill gaps. **Verify**: ask the recruiter first. **Skip**: breaks one of your rules |
+| Key fields | Experience, work policy, visa, location, competition, shift, on-call, travel, salary |
+| Must have / Preferred | Each skill, with the resume line that proves it. ★ marks a core skill |
+| Save job | Adds the job to your tracker |
+| Check tailored resume | Compares a job-specific resume with your main one |
+| Open side panel | Keeps the analysis beside the page |
 
-The score is a keyword estimate. It is not an employer's ATS score or your chance of an interview.
+## 2. Track your applications
+<img src="docs/tracker.png" width="900" alt="Tracker with summary cards, job table, interview results and learning plan">
+
+Change **Status** as you progress. You get follow-up reminders after 7 days, interview rates by score, portal and resume, a learning plan from your gaps, CSV export and backup.
+
+## 3. Set your rules
+<img src="docs/settings.png" width="560" alt="Settings for resume, places, minimum score, salary and night shifts">
 
 ## Install
-1. Download this repository (Code > Download ZIP) and unzip it.
-2. Open `chrome://extensions` and turn on Developer mode.
-3. Click Load unpacked and pick the folder that contains `manifest.json`.
-4. Click the icon, choose Add resume (PDF, DOCX or TXT).
+1. **Code > Download ZIP**, then unzip.
+2. Open `chrome://extensions` and turn on **Developer mode**.
+3. **Load unpacked** and pick the folder with `manifest.json`.
+4. Click the icon and choose **Add resume** (PDF, DOCX or TXT). Needs Chrome 116 or later.
 
-Needs Chrome 116 or later.
+## Who it is for
+Mainly IT infrastructure and cloud job seekers. Others can add skills under **Extra skills** or in `engine.js`.
+
+## How it works
+It reads the page text, finds skills from a built-in list, looks for evidence of each in your resume, weighs core requirements more, then applies your rules. It matches words, not meaning. The score is not an employer's ATS score or your chance of an interview.
 
 ## Where it works
 | Page | Status |
 |---|---|
 | LinkedIn, Naukri, Indeed | Tried by the author (earlier versions) |
-| Glassdoor, company career pages, other portals | Expected to work, not tested. Select the job text first if the result looks wrong |
-| Chrome system pages, Chrome Web Store | Does not work |
-| Job descriptions as images or PDFs, mobile Chrome | Does not work |
+| Other portals and career pages | Expected to work, not tested. Select the job text first if the result looks wrong |
+| Chrome system pages, Web Store, image or PDF job posts, mobile Chrome | Does not work |
 | Non-English postings | Not supported |
 
 ## Privacy
-Resume and jobs stay in this browser. Nothing is sent to a server. The side panel asks for permission to read web pages, only if you use it. Backups contain your tracker and settings, not your resume. Never commit your resume or backups.
+Resume and jobs stay in your browser. Nothing is sent to a server. The side panel asks to read web pages only if you use it. Never commit your resume or backups.
 
 ## Third-party code
 PDF.js (Apache-2.0) and Mammoth (BSD-2-Clause), in `lib/`.

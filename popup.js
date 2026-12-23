@@ -46,7 +46,7 @@ $('save').onclick = async () => {
       if (save.resume.trim().length < 100) throw new Error('No text found. A scanned image will not work.');
     } else if (!(await chrome.storage.local.get('resume')).resume) throw new Error('Choose a resume file first.');
     await chrome.storage.local.set(save);
-    $('status').textContent = 'Saved. Open a job page and click the FitCheck icon.';
+    $('status').textContent = 'Saved. Open a job page and click the JobFitCheck icon.';
   } catch (e) { $('status').textContent = 'Could not save: ' + e.message; }
 };
 

@@ -1,7 +1,7 @@
 {
  "manifest_version": 3,
- "name": "FitCheck - Resume vs Job Match",
- "version": "0.7.0",
+ "name": "JobFitCheck - Resume vs Job Match",
+ "version": "0.8.0",
  "description": "Click on any job page to see how well your resume matches it. Runs on your device.",
  "permissions": [
   "activeTab",
@@ -12,7 +12,13 @@
  ],
  "action": {
   "default_popup": "popup.html",
-  "default_title": "Check my fit"
+  "default_title": "Check my fit",
+  "default_icon": {
+   "16": "icons/16.png",
+   "32": "icons/32.png",
+   "48": "icons/48.png",
+   "128": "icons/128.png"
+  }
  },
  "minimum_chrome_version": "116",
  "optional_host_permissions": [
@@ -24,5 +30,11 @@
  },
  "side_panel": {
   "default_path": "popup.html?panel"
+ },
+ "icons": {
+  "16": "icons/16.png",
+  "32": "icons/32.png",
+  "48": "icons/48.png",
+  "128": "icons/128.png"
  }
 }

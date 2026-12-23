@@ -32,9 +32,9 @@ export function wireBackup() {
     const safe = v => `"${String(v ?? '').replace(/^[=+\-@]/, "'$&").replace(/"/g, '""')}"`;
     const lines = [['Job', 'Link', 'Score', 'Tailored', 'Verdict', 'Status', 'Location', 'Resume', 'Saved'],
       ...jobs.map(j => [j.title, j.url, j.score, j.tailored, j.verdict, j.status, j.location, j.file, new Date(j.date).toISOString().slice(0, 10)])];
-    download('fitcheck-jobs.csv', '\ufeff' + lines.map(l => l.map(safe).join(',')).join('\n'), 'text/csv');
+    download('jobfitcheck-jobs.csv', '\ufeff' + lines.map(l => l.map(safe).join(',')).join('\n'), 'text/csv');
   };
-  $('backup').onclick = async () => download('fitcheck-backup.json', JSON.stringify(await chrome.storage.local.get(['jobs', 'rules', 'years', 'extra'])), 'application/json');
+  $('backup').onclick = async () => download('jobfitcheck-backup.json', JSON.stringify(await chrome.storage.local.get(['jobs', 'rules', 'years', 'extra'])), 'application/json');
   $('restore').onchange = async () => {
     try {
       const data = JSON.parse(await $('restore').files[0].text());
@@ -43,6 +43,6 @@ export function wireBackup() {
       const merged = [...new Map([...jobs, ...data.jobs].map(j => [j.url, j])).values()];
       await chrome.storage.local.set({ ...data, jobs: merged });
       location.reload();
-    } catch { $('note').textContent = 'That is not a FitCheck backup file.'; }
+    } catch { $('note').textContent = 'That is not a JobFitCheck backup file.'; }
   };
 }
