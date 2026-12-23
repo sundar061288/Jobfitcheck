@@ -1,0 +1,28 @@
+{
+ "manifest_version": 3,
+ "name": "FitCheck - Resume vs Job Match",
+ "version": "0.7.0",
+ "description": "Click on any job page to see how well your resume matches it. Runs on your device.",
+ "permissions": [
+  "activeTab",
+  "scripting",
+  "storage",
+  "alarms",
+  "sidePanel"
+ ],
+ "action": {
+  "default_popup": "popup.html",
+  "default_title": "Check my fit"
+ },
+ "minimum_chrome_version": "116",
+ "optional_host_permissions": [
+  "https://*/*",
+  "http://*/*"
+ ],
+ "background": {
+  "service_worker": "background.js"
+ },
+ "side_panel": {
+  "default_path": "popup.html?panel"
+ }
+}

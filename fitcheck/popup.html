@@ -1,0 +1,22 @@
+<!doctype html><html><head><meta charset="utf-8"><title>FitCheck</title><link rel="stylesheet" href="style.css"></head><body class="popup">
+<header>FitCheck <a href="dashboard.html" target="_blank">Job tracker</a></header><main>
+<div id="status" role="status"></div>
+<div id="result" hidden>
+<section class="card hero"><div class="ring" id="ring"><b id="score"></b></div><div><span class="pill" id="call"></span><div id="verdict"></div></div></section>
+<section class="card"><h2>Why this verdict</h2><ul id="why"></ul><h2 id="riskhead" style="margin-top:10px">Risks</h2><ul id="risks"></ul></section>
+<details class="card" open><summary>Key fields</summary><dl id="facts"></dl></details>
+<section class="card"><h2>Must have (★ core)</h2><div id="must"></div></section>
+<section class="card"><h2>Preferred</h2><div id="pref"></div></section>
+<p style="color:var(--mute)">An estimate, not an employer's ATS score.</p>
+<div class="actions"><button id="keep">Save job</button><button id="tailor" class="ghost">Check tailored resume</button></div></div>
+<div id="setup" class="card" hidden>
+<label>Resume (PDF, DOCX or TXT)<input type="file" id="file" accept=".pdf,.docx,.txt"></label>
+<label>Total years of experience<input type="number" id="years" min="0" max="50"></label>
+<label>Extra skills, comma separated<textarea id="extra" rows="2"></textarea></label>
+<label>Places you accept<textarea id="places" rows="3"></textarea></label>
+<label>Lowest score worth applying<input type="number" id="minScore"></label>
+<label>Lowest salary in LPA (0 to ignore)<input type="number" id="minLpa"></label>
+<label><input type="checkbox" id="noNight"> Skip night shifts</label>
+<button id="save">Save settings</button></div>
+<button id="side" class="ghost">Open side panel</button> <button id="edit" class="ghost">Resume and rules</button></main>
+<script type="module" src="popup.js"></script></body></html>
