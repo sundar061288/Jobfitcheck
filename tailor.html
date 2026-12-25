@@ -1,0 +1,14 @@
+<!doctype html><html><head><meta charset="utf-8"><title>JobFitCheck resume builder</title><link rel="icon" href="icons/32.png"><link rel="stylesheet" href="style.css"></head><body>
+<header>JobFitCheck · ATS resume builder</header><main class="tab wide">
+<details class="card" id="me"><summary>Your details and API key (saved in this browser only)</summary>
+<label>Full name<input id="name"></label><label>Email<input id="email"></label><label>Phone<input id="phone"></label><label>City<input id="city"></label><label>LinkedIn URL<input id="linkedin"></label>
+<label>Current company<input id="company"></label><label>Current job title<input id="role"></label><label>Total years<input id="years"></label><label>Notice period<input id="notice"></label>
+<label>Anthropic API key<input id="key" type="password"></label><button id="saveMe">Save details</button></details>
+<section class="card"><h2 id="title"></h2><label>Job description<textarea id="jd" rows="10"></textarea></label>
+<p>Generating sends this text, your resume and saved examples to Anthropic. Emails, phone numbers and links are removed first. Each run is billed to your key.</p>
+<button id="make">Create ATS resume</button><p id="status" role="status"></p></section>
+<div id="out" hidden><section class="card"><h2>Job analysis (inferences are estimates)</h2><div id="analysis" style="white-space:pre-wrap"></div></section>
+<section class="card"><h2>Check before you send</h2><ul id="flags"></ul></section>
+<section class="card"><label>Resume (edit freely. # = section, - = bullet)<textarea id="resume" rows="28"></textarea></label>
+<label><input type="checkbox" id="ok"> I checked every line and it is true</label><button id="download">Download Word resume</button></section></div>
+</main><script src="lib/docx.js"></script><script type="module" src="tailor.js"></script></body></html>

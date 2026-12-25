@@ -1,7 +1,7 @@
 {
  "manifest_version": 3,
  "name": "JobFitCheck - Resume vs Job Match",
- "version": "0.8.0",
+ "version": "1.1.0",
  "description": "Click on any job page to see how well your resume matches it. Runs on your device.",
  "permissions": [
   "activeTab",

@@ -1,3 +1,6 @@
+import { listModels, allow } from './ai.js';
+import { fillForm } from './autofill.js';
+import { skillRow, addSkill } from './learn.js';
 import { readResume } from './reader.js';
 import { verdict, DEFAULTS } from './rules.js';
 import { analyze, keyFields } from './engine.js';
@@ -27,24 +30,56 @@ async function showSetup() {
   // The file picker can close a popup, so setup opens in a full tab.
   if (!inTab) return chrome.tabs.create({ url: 'popup.html?setup' });
   const s = await chrome.storage.local.get(['years', 'extra']);
+  $('ignored').value = ((await chrome.storage.local.get('ignore')).ignore || []).join(', ');
   $('years').value = s.years || ''; $('extra').value = s.extra || '';
   const rules = { ...DEFAULTS, ...(await chrome.storage.local.get('rules')).rules };
   for (const k of ['places', 'minScore', 'minLpa']) $(k).value = rules[k];
   $('noNight').checked = rules.noNight;
+  const { profile = {} } = await chrome.storage.local.get('profile');
+  for (const k of KEYS) $('p_' + k).value = profile[k] || '';
+  const { ai = {} } = await chrome.storage.local.get('ai');
+  for (const k of AI) $(k).value = ai[k] || '';
   document.body.className = 'tab';
   $('setup').hidden = false; $('edit').hidden = true;
 }
 
 $('edit').onclick = showSetup;
+const AI = ['provider', 'key', 'base', 'model'];
+const aiConfig = () => Object.fromEntries(AI.map(k => [k, $(k).value.trim()]));
+if (!inTab) $('home').href = location.href;
+$('load').onclick = async () => {
+  try {
+    const c = aiConfig();
+    if (!c.provider) throw new Error('Choose a provider first.');
+    if (!await allow(c)) throw new Error('Permission was declined.');
+    const names = await listModels(c);
+    $('models').replaceChildren(...names.map(n => new Option(n, n)));
+    $('load').textContent = `${names.length} models loaded. Pick one in Model.`;
+  } catch (e) { $('load').textContent = 'Could not load: ' + e.message.slice(0, 80); }
+};
+const KEYS = ['name', 'email', 'phone', 'city', 'linkedin', 'nationality', 'address1', 'address2', 'state', 'country', 'pincode', 'company', 'role', 'notice'];
+$('fill').onclick = async () => {
+  const { profile, years } = await chrome.storage.local.get(['profile', 'years']);
+  if (!profile?.name) { $('status').textContent = 'Add your autofill details under Resume and rules first.'; return scrollTo(0, 0); }
+  try {
+    const [tab] = await chrome.tabs.query({ active: true, currentWindow: true });
+    const done = await chrome.scripting.executeScript({ target: { tabId: tab.id, allFrames: true }, func: fillForm, args: [{ ...profile, years: String(years || '') }] });
+    $('fill').textContent = `Filled ${done.reduce((n, f) => n + (f.result || 0), 0)} fields. Review, then submit.`;
+  } catch { $('fill').textContent = 'Cannot fill this page'; }
+};
 $('save').onclick = async () => {
   try {
-    const save = { years: +$('years').value, extra: $('extra').value,
+    const save = { years: +$('years').value, extra: $('extra').value, ignore: $('ignored').value.split(',').map(x => x.trim()).filter(Boolean),
       rules: { places: $('places').value, minScore: +$('minScore').value, minLpa: +$('minLpa').value, noNight: $('noNight').checked } };
     const file = $('file').files[0];
     if (file) {
       save.resume = await readResume(file);
       if (save.resume.trim().length < 100) throw new Error('No text found. A scanned image will not work.');
     } else if (!(await chrome.storage.local.get('resume')).resume) throw new Error('Choose a resume file first.');
+    save.profile = Object.fromEntries(KEYS.map(k => [k, $('p_' + k).value.trim()]));
+    save.ai = aiConfig();
+    if (file?.name.toLowerCase().endsWith('.docx')) save.resumeHtml = (await mammoth.convertToHtml({ arrayBuffer: await file.arrayBuffer() }, { convertImage: mammoth.images.imgElement(async () => ({ src: '' })) })).value;
+    else if (file) await chrome.storage.local.remove('resumeHtml');
     await chrome.storage.local.set(save);
     $('status').textContent = 'Saved. Open a job page and click the JobFitCheck icon.';
   } catch (e) { $('status').textContent = 'Could not save: ' + e.message; }
@@ -73,7 +108,13 @@ async function run() {
     const [tab] = await chrome.tabs.query({ active: true, currentWindow: true });
     const frames = await chrome.scripting.executeScript({ target: { tabId: tab.id, allFrames: true }, func: grabJob });
     const best = frames.map(f => f.result).filter(Boolean).sort((a, b) => b.rank - a.rank || b.text.length - a.text.length)[0];
-    const out = analyze(best.text, resume, years, extra, tab.title);
+    const edited = sessionStorage.getItem('jd:' + tab.url);
+    if (edited) Object.assign(best, { text: edited, rank: 3 });
+    $('read').value = best.text;
+    $('rescore').onclick = () => { sessionStorage.setItem('jd:' + tab.url, $('read').value); location.reload(); };
+    $('add').onclick = () => addSkill($('missed').value);
+    const { ignore } = await chrome.storage.local.get('ignore');
+    const out = analyze(best.text, resume, years, extra, tab.title, ignore);
     $('status').textContent = best.rank === 1 ? 'Read the whole page. For a better score, select the job description and click the icon again.' : '';
     $('score').textContent = out.score === null ? '–' : out.score + '%';
     $('ring').style.setProperty('--p', out.score || 0);
@@ -88,12 +129,15 @@ async function run() {
     $('keep').onclick = async () => {
       const jobs = (await chrome.storage.local.get('jobs')).jobs || [];
       const old = jobs.find(x => x.url === tab.url);
-      const job = { ...old, jd: best.text, url: tab.url, title: tab.title, date: Date.now(), status: old?.status || 'Saved', score: out.score, verdict: v0.call,
+      const job = { ...old, items: out.items, jd: best.text, url: tab.url, title: tab.title, date: Date.now(), status: old?.status || 'Saved', score: out.score, verdict: v0.call,
         location: fields.Location, shift: fields['Shift warning'], core: out.items.filter(i => i.core).map(i => i.name), gaps: out.items.filter(i => i.credit < 0.6).map(i => i.name) };
       await chrome.storage.local.set({ jobs: [...jobs.filter(x => x.url !== tab.url), job] });
       $('keep').textContent = 'Saved';
     };
-    $('tailor').onclick = async () => { await $('keep').onclick(); chrome.tabs.create({ url: 'dashboard.html' }); };
+    $('gen').onclick = async () => {
+      await chrome.storage.local.set({ cvJob: { title: tab.title, url: tab.url, jd: best.text, items: out.items } });
+      chrome.tabs.create({ url: 'cv.html' });
+    };
     for (const [k, v] of Object.entries(fields))
       {
       const box = document.createElement('div');
@@ -103,12 +147,8 @@ async function run() {
     const label = { proven: 'Used at work', listed: 'Listed only', related: 'Related only', missing: 'No evidence' };
     for (const [id, must] of [['must', true], ['pref', false]]) {
       const list = out.items.filter(i => i.must === must).sort((a, b) => b.core - a.core);
-      $(id).append(...(list.length ? list : [{ name: 'None found' }]).map(i => {
-        const d = document.createElement('details');
-        d.append(Object.assign(document.createElement('summary'), { textContent: `${i.core ? '★ ' : ''}${i.name}${i.status ? ' · ' + label[i.status] : ''}`, className: i.status || '' }),
-          Object.assign(document.createElement('p'), { textContent: i.evidence || 'Nothing in your resume.' }));
-        return d;
-      }));
+      for (const i of list) $(id).append(await skillRow(i, label[i.status]));
+      if (!list.length) $(id).textContent = 'None found';
     }
     $('risks').append(...out.risks.map(t => Object.assign(document.createElement('li'), { textContent: t })));
     $('riskhead').hidden = !out.risks.length;

@@ -1,22 +1,31 @@
 <!doctype html><html><head><meta charset="utf-8"><title>JobFitCheck</title><link rel="icon" href="icons/32.png"><link rel="stylesheet" href="style.css"></head><body class="popup">
-<header>JobFitCheck <a href="dashboard.html" target="_blank">Job tracker</a></header><main>
+<header><a id="home" href="dashboard.html" style="margin-left:14px">⌂ Home</a>JobFitCheck <a href="dashboard.html" target="_blank">Job tracker</a></header><main>
 <div id="status" role="status"></div>
 <div id="result" hidden>
 <section class="card hero"><div class="ring" id="ring"><b id="score"></b></div><div><span class="pill" id="call"></span><div id="verdict"></div></div></section>
 <section class="card"><h2>Why this verdict</h2><ul id="why"></ul><h2 id="riskhead" style="margin-top:10px">Risks</h2><ul id="risks"></ul></section>
 <details class="card" open><summary>Key fields</summary><dl id="facts"></dl></details>
+<details class="card"><summary>Show what I read</summary><textarea id="read" rows="8" aria-label="Job text"></textarea><button id="rescore">Score this text</button></details>
 <section class="card"><h2>Must have (★ core)</h2><div id="must"></div></section>
 <section class="card"><h2>Preferred</h2><div id="pref"></div></section>
+<section class="card"><h2>Missed a skill?</h2><input id="missed" aria-label="Skill name"> <button id="add">Add and re-score</button></section>
 <p style="color:var(--mute)">An estimate, not an employer's ATS score.</p>
-<div class="actions"><button id="keep">Save job</button><button id="tailor" class="ghost">Check tailored resume</button></div></div>
+<div class="actions"><button id="keep">Save job</button><button id="gen">Generate tailored CV</button></div></div>
 <div id="setup" class="card" hidden>
 <label>Resume (PDF, DOCX or TXT)<input type="file" id="file" accept=".pdf,.docx,.txt"></label>
 <label>Total years of experience<input type="number" id="years" min="0" max="50"></label>
 <label>Extra skills, comma separated<textarea id="extra" rows="2"></textarea></label>
+<label>Ignored skills (delete a name to restore it)<textarea id="ignored" rows="2"></textarea></label>
+<h2>Autofill details</h2><label>Full name<input id="p_name"></label><label>Email<input id="p_email"></label><label>Phone<input id="p_phone"></label><label>Current city<input id="p_city"></label><label>LinkedIn URL<input id="p_linkedin"></label><label>Nationality<input id="p_nationality"></label><label>Address line 1<input id="p_address1"></label><label>Address line 2<input id="p_address2"></label><label>State<input id="p_state"></label><label>Country<input id="p_country"></label><label>PIN or postal code<input id="p_pincode"></label><label>Current company<input id="p_company"></label><label>Current job title<input id="p_role"></label><label>Notice period<input id="p_notice"></label>
+<h2>AI tailoring (optional)</h2>
+<label>Provider<select id="provider"><option value="">Off</option><option value="gemini">Google Gemini</option><option value="openai">OpenAI</option><option value="anthropic">Anthropic</option><option value="custom">Local or other (OpenAI-compatible)</option></select></label>
+<label>API key (leave blank for local)<input type="password" id="key" autocomplete="off"></label>
+<label>Base URL (local or other only)<input id="base" placeholder="http://localhost:11434/v1"></label>
+<label>Model<input id="model" list="models"><datalist id="models"></datalist></label><p><button id="load" class="ghost">Load models</button></p>
 <label>Places you accept<textarea id="places" rows="3"></textarea></label>
 <label>Lowest score worth applying<input type="number" id="minScore"></label>
 <label>Lowest salary in LPA (0 to ignore)<input type="number" id="minLpa"></label>
 <label><input type="checkbox" id="noNight"> Skip night shifts</label>
 <button id="save">Save settings</button></div>
-<button id="side" class="ghost">Open side panel</button> <button id="edit" class="ghost">Resume and rules</button></main>
+<button id="fill">Autofill this form</button> <button id="side" class="ghost">Open side panel</button> <button id="edit" class="ghost">Resume and rules</button></main>
 <script type="module" src="popup.js"></script></body></html>

@@ -34,7 +34,7 @@ export function wireBackup() {
       ...jobs.map(j => [j.title, j.url, j.score, j.tailored, j.verdict, j.status, j.location, j.file, new Date(j.date).toISOString().slice(0, 10)])];
     download('jobfitcheck-jobs.csv', '\ufeff' + lines.map(l => l.map(safe).join(',')).join('\n'), 'text/csv');
   };
-  $('backup').onclick = async () => download('jobfitcheck-backup.json', JSON.stringify(await chrome.storage.local.get(['jobs', 'rules', 'years', 'extra'])), 'application/json');
+  $('backup').onclick = async () => download('jobfitcheck-backup.json', JSON.stringify(await chrome.storage.local.get(['jobs', 'rules', 'years', 'extra', 'bank', 'ignore'])), 'application/json');
   $('restore').onchange = async () => {
     try {
       const data = JSON.parse(await $('restore').files[0].text());

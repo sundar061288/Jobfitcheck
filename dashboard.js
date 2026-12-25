@@ -12,7 +12,8 @@ async function tailored(job, file) {
   try {
     const { resume, years, extra } = await chrome.storage.local.get(['resume', 'years', 'extra']);
     const text = await readResume(file);
-    const run = r => analyze(job.jd, r, years, extra, job.title);
+    const { ignore } = await chrome.storage.local.get('ignore');
+    const run = r => analyze(job.jd, r, years, extra, job.title, ignore);
     const before = run(resume), after = run(text);
     const had = new Set(before.items.filter(i => i.status !== 'missing').map(i => i.name));
     const added = after.items.filter(i => i.status !== 'missing' && !had.has(i.name)).map(i => i.name);
@@ -43,7 +44,7 @@ function draw() {
     status.value = j.status;
     const link = el('a', { textContent: j.title, target: '_blank', href: /^https?:/.test(j.url) ? j.url : '#' });
     const del = el('button', { textContent: 'Delete', onclick: () => { if (confirm('Delete this job?')) { jobs = jobs.filter(x => x !== j); save(); } } });
-    return el('tr', {}, ...[link, j.score === null ? '–' : j.score + '%', tailorCell(j), el('span', { className: 'pill ' + j.verdict, textContent: j.verdict }), j.location, j.shift, status, del].map(c => el('td', {}, c)));
+    return el('tr', {}, ...[el('div', {}, link, el('br'), el('a', { textContent: 'Interview prep', href: 'prep.html?url=' + encodeURIComponent(j.url), target: '_blank' })), j.score === null ? '–' : j.score + '%', tailorCell(j), el('span', { className: 'pill ' + j.verdict, textContent: j.verdict }), j.location, j.shift, status, del].map(c => el('td', {}, c)));
   }));
   insights(jobs);
 }

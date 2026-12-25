@@ -74,7 +74,7 @@ Migration|migrations`.split('\n').map(l => {
 const rx = terms => new RegExp(`(?<![a-z0-9])(?:${terms.map(t => t.toLowerCase().replace(/[.*+?^${}()|[\]\\]/g, '\\$&')).join('|')})(?![a-z0-9])`);
 const has = (text, terms) => terms.length > 0 && rx(terms).test(text);
 
-export function analyze(jd, resume, years, extra = '', title = '') {
+export function analyze(jd, resume, years, extra = '', title = '', ignore = []) {
   const j = jd.toLowerCase(), r = resume.toLowerCase(), head = title.toLowerCase();
   const start = r.search(/(professional|work) experience|employment history/);
   let work = '';
@@ -93,6 +93,7 @@ export function analyze(jd, resume, years, extra = '', title = '') {
   const custom = extra.split(',').map(s => s.trim()).filter(Boolean).map(s => ({ name: s, terms: [s], rel: [] }));
   const items = [];
   for (const d of [...DICT, ...custom]) {
+    if (ignore.includes(d.name)) continue;
     const hits = lines.filter(l => has(l, d.terms));
     if (!hits.length || items.some(i => i.name.toLowerCase() === d.name.toLowerCase())) continue;
     const optional = hits.every(l => pref.has(l));

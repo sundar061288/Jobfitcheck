@@ -35,3 +35,5 @@ button:active{transform:translateY(4px);box-shadow:0 1px 0 var(--d),0 2px 5px #0
 .ring{background:conic-gradient(var(--accent) calc(var(--p)*1%),var(--line) 0);transition:--p 1s ease-out}
 .card{animation:rise .4s ease-out both}@keyframes rise{from{opacity:0;transform:translateY(10px)}}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+#must textarea,#pref textarea,#read{width:100%;margin:6px 0}
+.actions{flex-wrap:wrap}.actions button{flex:1 1 45%}#gen{--c:#b8246b;--d:#7a1246}#fill{--c:#0f7f93;--d:#08525f}

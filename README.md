@@ -17,6 +17,10 @@ Open a job posting and click the JobFitCheck icon.
 | Check tailored resume | Compares a job-specific resume with your main one |
 | Open side panel | Keeps the analysis beside the page |
 
+**Improve the result:** open **Show what I read** to fix the captured text. In a skill, ignore a wrong match or save a true example. Add missed skills below the list. Saved examples never raise the score until they are in your resume.
+
+**Interview prep:** in the tracker, open **Interview prep** under a saved job.
+
 ## 2. Track your applications
 <img src="docs/tracker.png" width="900" alt="Tracker with summary cards, job table, interview results and learning plan">
 
@@ -24,6 +28,12 @@ Change **Status** as you progress. You get follow-up reminders after 7 days, int
 
 ## 3. Set your rules
 <img src="docs/settings.png" width="560" alt="Settings for resume, places, minimum score, salary and night shifts">
+
+## Tailored CV and autofill
+**Generate tailored CV** reorders your own resume bullets for the job, adds a key skills line from matched skills, and downloads a one-column Word file. It does not rewrite or invent. **Autofill this form** fills empty name and contact fields. You attach the CV and submit yourself. Both are free and run on your device.
+
+## Optional AI tailoring
+Under **Resume and rules**, choose Gemini, OpenAI, Anthropic or an OpenAI-compatible server (such as Ollama), then **Load models**. This sends the job text and your resume bullets and summary to that provider. Free tiers may use your data for training and human review. For Ollama, set `OLLAMA_ORIGINS=chrome-extension://*`.
 
 ## Install
 1. **Code > Download ZIP**, then unzip.
@@ -46,7 +56,7 @@ It reads the page text, finds skills from a built-in list, looks for evidence of
 | Non-English postings | Not supported |
 
 ## Privacy
-Resume and jobs stay in your browser. Nothing is sent to a server. The side panel asks to read web pages only if you use it. Never commit your resume or backups.
+Resume and jobs stay in your browser. Nothing is sent to a server unless you use AI tailoring. Your API key is stored unencrypted in the browser. The side panel asks to read web pages only if you use it. Never commit your resume or backups.
 
 ## Third-party code
 PDF.js (Apache-2.0) and Mammoth (BSD-2-Clause), in `lib/`.
