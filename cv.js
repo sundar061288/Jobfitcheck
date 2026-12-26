@@ -1,5 +1,6 @@
 import { complete, allow, parseJson } from './ai.js';
 import { makeDocx } from './docx.js';
+import { confirmed } from './vaultText.js';
 import { readResume } from './reader.js';
 
 const $ = id => document.getElementById(id);
@@ -184,3 +185,18 @@ $('ai').onclick = async () => {
     $('ai').disabled = false;
   }
 };
+
+// Add the candidate's own confirmed project lines. No AI rewriting.
+const { vault } = await chrome.storage.local.get('vault');
+const fit = p => relevance(`${p.tech} ${p.actions}`);
+const projects = confirmed(vault).sort((a, b) => fit(b) - fit(a));
+if (validJob && projects.length) $('info').append(make('h2', 'Add a confirmed project to this CV (best match first)'), ...projects.map(p => {
+  const button = make('button', `+ ${p.name}`);
+  button.onclick = () => {
+    const lines = [['h', `Project: ${p.name}${p.role ? ' | ' + p.role : ''}`], ...[...(p.actions || '').split('\n'), p.result || ''].filter(s => s.trim()).map(s => ['li', s.trim()])];
+    $('cv').append(...lines.map(([type, text]) => { const n = make(type === 'h' ? 'h2' : 'p', (type === 'li' ? '• ' : '') + text); n.dataset.type = type; return n; }));
+    button.disabled = true;
+    $('aistate').textContent = 'Project added at the end. Check it does not repeat your experience bullets.';
+  };
+  return button;
+}));

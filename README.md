@@ -44,6 +44,9 @@ For the active AI flow, resume tailoring, question generation and coach conversa
 ## Popup tabs
 **Match** (score and verdict), **Glance** (key facts and captured text), **Skills** (grouped tech stack and evidence) and **Tools** (cover letter, coach, similar-job and company searches). Searches open in a new tab; nothing is scraped. The AI cover letter sends the job, your resume and saved examples to your provider.
 
+## Project vault
+Record each project once: role, environment, scale, your actions and results. Only confirmed projects go to the coach and cover letter (and so to your AI provider), and can be added to a tailored CV. Editing a project removes its confirmation. They do not change the job score. Drafting from your resume needs an AI provider.
+
 ## Install
 1. Extract the ZIP.
 2. Open `chrome://extensions` and enable **Developer mode**.

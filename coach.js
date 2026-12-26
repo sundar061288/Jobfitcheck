@@ -1,8 +1,9 @@
 import { complete, allow, parseJson } from './ai.js';
+import { vaultFacts } from './vaultText.js';
 import starter from './questions.js';
 
 const $ = id => document.getElementById(id);
-const saved = await chrome.storage.local.get(['cvJob', 'cvJobs', 'resume', 'ai', 'bank', 'qsets', 'years']);
+const saved = await chrome.storage.local.get(['cvJob', 'cvJobs', 'resume', 'ai', 'bank', 'qsets', 'years', 'vault']);
 const jobId = new URLSearchParams(location.search).get('job');
 const job = jobId ? (saved.cvJobs?.[jobId] || null) : (saved.cvJob || null);
 const resume = saved.resume || '';
@@ -48,7 +49,7 @@ function extractExperienceEvidence(text) {
 
 const jd = typeof job?.jd === 'string' ? job.jd : '';
 const detected = Array.isArray(job?.items) ? job.items : [];
-const context = () => `ROLE: ${job?.title || 'Role not supplied'}\nCANDIDATE EXPERIENCE: ${years || 'Not supplied'} years (verify from resume; do not assume).\n\nJOB DESCRIPTION:\n${jd.slice(0, 6500) || 'Not supplied'}\n\nJOB REQUIREMENTS DETECTED BY JOBFITCHECK:\n${JSON.stringify(detected.map(i => ({ skill: i.name, priority: i.core ? 'core' : i.must ? 'required' : 'preferred', evidenceStatus: i.status })))}\n\nPROJECT AND WORK-EXPERIENCE EVIDENCE:\n${extractExperienceEvidence(resume)}\n\nRESUME (contact details removed):\n${clean(resume.replace(/^\s*.*\n/, '')).slice(0, 7500)}\n\nCANDIDATE-SUPPLIED EXAMPLES:\n${JSON.stringify(bank)}`;
+const context = () => `ROLE: ${job?.title || 'Role not supplied'}\nCANDIDATE EXPERIENCE: ${years || 'Not supplied'} years (verify from resume; do not assume).\n\nJOB DESCRIPTION:\n${jd.slice(0, 6500) || 'Not supplied'}\n\nJOB REQUIREMENTS DETECTED BY JOBFITCHECK:\n${JSON.stringify(detected.map(i => ({ skill: i.name, priority: i.core ? 'core' : i.must ? 'required' : 'preferred', evidenceStatus: i.status })))}\n\nPROJECT AND WORK-EXPERIENCE EVIDENCE:\n${extractExperienceEvidence(resume)}\n\nRESUME (contact details removed):\n${clean(resume.replace(/^\s*.*\n/, '')).slice(0, 7500)}\n\nCANDIDATE-SUPPLIED EXAMPLES:\n${JSON.stringify(bank)}${vaultFacts(saved.vault)}`;
 
 $('title').textContent = job?.title || 'Career practice';
 
