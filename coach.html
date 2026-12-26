@@ -1,0 +1,5 @@
+<!doctype html><html><head><meta charset="utf-8"><title>JobFitCheck Coach</title><link rel="icon" href="icons/32.png"><link rel="stylesheet" href="style.css"><style>#log p{white-space:pre-wrap;border-radius:10px;padding:10px 12px;background:var(--bg)}#log .me{margin-left:60px;border:1px solid var(--accent)}textarea{width:100%}</style></head>
+<body><header><a href="dashboard.html" style="margin-left:14px">⌂ Home</a>JobFitCheck · Practice coach</header><main class="tab wide">
+<section class="card"><h1 id="title"></h1><select id="mode" aria-label="Practice type"><option value="interview">Mock interview</option><option value="technical">Technical interview</option><option value="salary">Salary negotiation</option><option value="pitch">Value pitch trainer</option></select> <button id="start">Start</button></section>
+<section class="card"><div id="log" role="log"></div><textarea id="answer" rows="4" aria-label="Your answer" placeholder="Type your answer"></textarea><button id="send" disabled>Send</button></section></main>
+<script type="module" src="coach.js"></script></body></html>

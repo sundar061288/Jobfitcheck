@@ -35,6 +35,9 @@ Change **Status** as you progress. You get follow-up reminders after 7 days, int
 ## Optional AI tailoring
 Under **Resume and rules**, choose Gemini, OpenAI, Anthropic or an OpenAI-compatible server (such as Ollama), then **Load models**. This sends the job text and your resume bullets and summary to that provider. Free tiers may use your data for training and human review. For Ollama, set `OLLAMA_ORIGINS=chrome-extension://*`.
 
+## Practice coach
+Mock interview, technical interview, salary negotiation and value pitch, based on the open job and your resume. Needs an AI provider. The job text, your resume (email, phone, LinkedIn link and first line removed), saved examples and your answers are sent to that provider. Sessions are not saved.
+
 ## Install
 1. **Code > Download ZIP**, then unzip.
 2. Open `chrome://extensions` and turn on **Developer mode**.

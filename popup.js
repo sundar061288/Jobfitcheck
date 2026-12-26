@@ -134,6 +134,10 @@ async function run() {
       await chrome.storage.local.set({ jobs: [...jobs.filter(x => x.url !== tab.url), job] });
       $('keep').textContent = 'Saved';
     };
+    $('coach').onclick = async () => {
+      await chrome.storage.local.set({ cvJob: { title: tab.title, url: tab.url, jd: best.text, items: out.items } });
+      chrome.tabs.create({ url: 'coach.html' });
+    };
     $('gen').onclick = async () => {
       await chrome.storage.local.set({ cvJob: { title: tab.title, url: tab.url, jd: best.text, items: out.items } });
       chrome.tabs.create({ url: 'cv.html' });
