@@ -1,0 +1,22 @@
+// Starter bank for infrastructure roles: [level, type, question]
+export default [
+['Easy','Direct','What is the difference between a Type 1 and a Type 2 hypervisor?'],
+['Easy','Direct','What does VMware HA do, and how does it differ from DRS?'],
+['Easy','Direct','What are the FSMO roles in Active Directory?'],
+['Easy','Indirect','Users can sign in but mapped drives and settings are missing. What does that tell you?'],
+['Easy','Indirect','Why can keeping VM snapshots for weeks be a problem?'],
+['Easy','Scenario','A server cannot resolve names but can ping IP addresses. What do you check?'],
+['Medium','Direct','How does quorum work in a Windows failover cluster?'],
+['Medium','Direct','Explain service profiles in Cisco UCS and why they matter.'],
+['Medium','Indirect','Which tasks did you automate with PowerShell, and how did you make the scripts safe to run?'],
+['Medium','Indirect','How do you decide whether a slow VM is short of CPU, memory or storage?'],
+['Medium','Scenario','One host in a HyperFlex or Nutanix cluster fails during business hours. Walk me through your response.'],
+['Medium','Scenario','After patching, a domain controller stops replicating. How do you troubleshoot it?'],
+['Medium','Scenario','A datastore is at 95% and growing. What do you do now, and what do you change later?'],
+['Medium','Direct','Compare backup, replication and disaster recovery. Where do RPO and RTO fit?'],
+['Hard','Direct','How would you design a hybrid identity setup between Active Directory and Azure?'],
+['Hard','Indirect','Tell me about a migration you supported. What could have failed, and how was it controlled?'],
+['Hard','Indirect','When would you choose hyperconverged over traditional three-tier infrastructure, and when not?'],
+['Hard','Scenario','Many VMs across one cluster freeze for 30 seconds at random. How do you find the cause?'],
+['Hard','Scenario','Ransomware is encrypting file servers. What are your first actions and recovery plan?'],
+['Hard','Scenario','Move 200 servers to AWS or Azure with little downtime. How do you plan it?']];

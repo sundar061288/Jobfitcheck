@@ -119,7 +119,10 @@ export function analyze(jd, resume, years, extra = '', title = '', ignore = []) 
     score = Math.round(100 * factor * sum(i => i.weight * i.credit) / sum(i => i.weight));
     if (gaps.length) score = Math.min(score, 75);
   }
-  const policy = /\bhybrid\b/.test(j) ? 'Hybrid' : /work from home|fully remote|remote (job|work|position|role)/.test(j) ? 'Remote' : /on-?site|work from office/.test(j) ? 'On-site' : 'Not stated';
+  const saysHybrid = /\bhybrid\b/.test(j);
+  const saysRemote = /fully remote|100% remote|remote[- ]first|work(?:ing)? from home|\bwfh\b|work(?:ing)? remotely|\bremote (?:job|work|position|role|within|across)\b|\bremote\b.{0,24}\b(?:india|uk|europe|united states|usa|canada|australia)\b/.test(j)
+    && !/\b(?:not|no|never) remote\b|remote work is not (?:available|allowed)/.test(j);
+  const policy = saysHybrid ? 'Hybrid' : saysRemote ? 'Remote' : /on-?site|work from office|office-based/.test(j) ? 'On-site' : 'Not stated';
   return { score, items, risks, facts: {
     Experience: min ? `${min}${max ? '–' + max : '+'} years (you: ${mine || '?'})` : 'Not stated',
     'Work policy': policy, Requirements: `${items.length} found${items.length < 8 ? ' (low confidence)' : ''}` } };

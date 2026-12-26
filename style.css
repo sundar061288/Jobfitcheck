@@ -38,3 +38,6 @@ button:active{transform:translateY(4px);box-shadow:0 1px 0 var(--d),0 2px 5px #0
 #must textarea,#pref textarea,#read{width:100%;margin:6px 0}
 .actions{flex-wrap:wrap}.actions button{flex:1 1 45%}#gen{--c:#b8246b;--d:#7a1246}#fill{--c:#0f7f93;--d:#08525f}
 #coach{--c:#5b4bd6;--d:#362a94}
+#tabs{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;margin-bottom:12px}#tabs button{--c:#3b4a72;--d:#1d2742;font-size:17px;padding:6px}#tabs small{display:block;font-size:11px}#tabs button[aria-selected=true]{--c:#0d8a6a;--d:#075a45}
+#result[data-view=match] [data-tab]:not([data-tab=match]),#result[data-view=glance] [data-tab]:not([data-tab=glance]),#result[data-view=skills] [data-tab]:not([data-tab=skills]),#result[data-view=tools] [data-tab]:not([data-tab=tools]){display:none}
+.chip{display:inline-block;border:1px solid currentColor;border-radius:99px;padding:1px 9px;margin:0 4px 6px 0}#role,#company,#letter{width:100%}#letterbtn{--c:#b8246b;--d:#7a1246}

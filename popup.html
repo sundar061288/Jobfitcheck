@@ -1,16 +1,21 @@
 <!doctype html><html><head><meta charset="utf-8"><title>JobFitCheck</title><link rel="icon" href="icons/32.png"><link rel="stylesheet" href="style.css"></head><body class="popup">
 <header><a id="home" href="dashboard.html" style="margin-left:14px">⌂ Home</a>JobFitCheck <a href="dashboard.html" target="_blank">Job tracker</a></header><main>
 <div id="status" role="status"></div>
-<div id="result" hidden>
-<section class="card hero"><div class="ring" id="ring"><b id="score"></b></div><div><span class="pill" id="call"></span><div id="verdict"></div></div></section>
-<section class="card"><h2>Why this verdict</h2><ul id="why"></ul><h2 id="riskhead" style="margin-top:10px">Risks</h2><ul id="risks"></ul></section>
-<details class="card" open><summary>Key fields</summary><dl id="facts"></dl></details>
-<details class="card"><summary>Show what I read</summary><textarea id="read" rows="8" aria-label="Job text"></textarea><button id="rescore">Score this text</button></details>
-<section class="card"><h2>Must have (★ core)</h2><div id="must"></div></section>
-<section class="card"><h2>Preferred</h2><div id="pref"></div></section>
-<section class="card"><h2>Missed a skill?</h2><input id="missed" aria-label="Skill name"> <button id="add">Add and re-score</button></section>
+<div id="result" hidden data-view="match">
+<nav id="tabs" role="tablist"><button role="tab" data-view="match" aria-selected="true">◎<small>Match</small></button><button role="tab" data-view="glance">⚡<small>Glance</small></button><button role="tab" data-view="skills">▤<small>Skills</small></button><button role="tab" data-view="tools">✦<small>Tools</small></button></nav>
+<section class="card hero" data-tab="match"><div class="ring" id="ring"><b id="score"></b></div><div><span class="pill" id="call"></span><div id="verdict"></div><small id="counts"></small></div></section>
+<section class="card" data-tab="match"><h2>Why this verdict</h2><ul id="why"></ul><h2 id="riskhead" style="margin-top:10px">Risks</h2><ul id="risks"></ul></section>
+<section class="card" data-tab="glance"><h2>At a glance</h2><dl id="facts"></dl></section>
+<section class="card" data-tab="skills"><h2>Tech stack</h2><div id="stack"></div></section>
+<section class="card" data-tab="skills"><h2>Must have (★ core)</h2><div id="must"></div></section>
+<section class="card" data-tab="skills"><h2>Preferred</h2><div id="pref"></div></section>
+<section class="card" data-tab="skills"><h2>Missed a skill?</h2><input id="missed" aria-label="Skill name"> <button id="add">Add and re-score</button></section>
+<details class="card" data-tab="glance"><summary>Show what I read</summary><textarea id="read" rows="8" aria-label="Job text"></textarea><button id="rescore">Score this text</button></details>
+<section class="card" data-tab="tools"><h2>Apply</h2><button id="letterbtn">AI cover letter</button> <button id="coach">Practice coach</button></section>
+<section class="card" data-tab="tools"><h2>Similar jobs</h2><input id="role" aria-label="Role to search"><p><button id="li" class="ghost">LinkedIn</button> <button id="nk" class="ghost">Naukri</button> <button id="in" class="ghost">Indeed</button></p></section>
+<section class="card" data-tab="tools"><h2>Company research</h2><input id="company" aria-label="Company name" placeholder="Company name"><p><button id="about" class="ghost">Overview</button> <button id="news" class="ghost">News</button> <button id="iq" class="ghost">Interviews</button> <button id="pay" class="ghost">Salaries</button></p></section>
 <p style="color:var(--mute)">An estimate, not an employer's ATS score.</p>
-<div class="actions"><button id="keep">Save job</button><button id="gen">Generate tailored CV</button><button id="coach">Practice coach</button></div></div>
+<div class="actions"><button id="keep">Save job</button><button id="gen">Tailored CV</button></div></div>
 <div id="setup" class="card" hidden>
 <label>Resume (PDF, DOCX or TXT)<input type="file" id="file" accept=".pdf,.docx,.txt"></label>
 <label>Total years of experience<input type="number" id="years" min="0" max="50"></label>

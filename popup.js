@@ -1,4 +1,5 @@
 import { listModels, allow } from './ai.js';
+import { showTabs } from './tabs.js';
 import { fillForm } from './autofill.js';
 import { skillRow, addSkill } from './learn.js';
 import { readResume } from './reader.js';
@@ -134,14 +135,20 @@ async function run() {
       await chrome.storage.local.set({ jobs: [...jobs.filter(x => x.url !== tab.url), job] });
       $('keep').textContent = 'Saved';
     };
-    $('coach').onclick = async () => {
-      await chrome.storage.local.set({ cvJob: { title: tab.title, url: tab.url, jd: best.text, items: out.items } });
-      chrome.tabs.create({ url: 'coach.html' });
+    const openJobWorkspace = async page => {
+      const id = crypto.randomUUID();
+      const job = { title: tab.title, url: tab.url, jd: best.text, items: out.items, createdAt: Date.now() };
+      const { cvJobs = {} } = await chrome.storage.local.get('cvJobs');
+      cvJobs[id] = job;
+      // Keep recent workspaces only; each tab retains its own job context.
+      const keep = Object.entries(cvJobs).sort((a, b) => (b[1].createdAt || 0) - (a[1].createdAt || 0)).slice(0, 20);
+      await chrome.storage.local.set({ cvJobs: Object.fromEntries(keep), cvJob: job });
+      chrome.tabs.create({ url: `${page}?job=${encodeURIComponent(id)}` });
     };
-    $('gen').onclick = async () => {
-      await chrome.storage.local.set({ cvJob: { title: tab.title, url: tab.url, jd: best.text, items: out.items } });
-      chrome.tabs.create({ url: 'cv.html' });
-    };
+    $('coach').onclick = () => openJobWorkspace('coach.html');
+    $('gen').onclick = () => openJobWorkspace('cv.html');
+    $('letterbtn').onclick = () => openJobWorkspace('letter.html');
+    showTabs(out.items, tab.title);
     for (const [k, v] of Object.entries(fields))
       {
       const box = document.createElement('div');

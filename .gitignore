@@ -4,3 +4,10 @@
 *.csv
 fitcheck-backup*.json
 jobfitcheck-backup*.json
+.env
+.env.*
+*.pem
+*.key
+secrets.json
+node_modules/
+.DS_Store
