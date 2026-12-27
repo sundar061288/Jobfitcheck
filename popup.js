@@ -58,7 +58,7 @@ $('load').onclick = async () => {
     $('load').textContent = `${names.length} models loaded. Pick one in Model.`;
   } catch (e) { $('load').textContent = 'Could not load: ' + e.message.slice(0, 80); }
 };
-const KEYS = ['name', 'email', 'phone', 'city', 'linkedin', 'nationality', 'address1', 'address2', 'state', 'country', 'pincode', 'company', 'role', 'notice'];
+const KEYS = ['work', 'education', 'name', 'email', 'phone', 'city', 'linkedin', 'nationality', 'address1', 'address2', 'state', 'country', 'pincode', 'company', 'role', 'notice'];
 $('fill').onclick = async () => {
   const { profile, years } = await chrome.storage.local.get(['profile', 'years']);
   if (!profile?.name) { $('status').textContent = 'Add your autofill details under Resume and rules first.'; return scrollTo(0, 0); }
@@ -103,7 +103,7 @@ async function run() {
     if (!await chrome.permissions.contains({ origins })) { $('status').textContent = 'The side panel needs permission to read job pages. Press the button to allow it.'; return; }
   }
   const { resume, years, extra } = await chrome.storage.local.get(['resume', 'years', 'extra']);
-  if (!resume) { $('status').textContent = 'Add your resume to get a match score.'; $('edit').textContent = 'Add resume'; return; }
+  if (!resume) { $('status').textContent = 'Add your resume to get a match score.'; return; }
   $('status').textContent = 'Reading this job…';
   try {
     const [tab] = await chrome.tabs.query({ active: true, currentWindow: true });
@@ -115,7 +115,8 @@ async function run() {
     $('rescore').onclick = () => { sessionStorage.setItem('jd:' + tab.url, $('read').value); location.reload(); };
     $('add').onclick = () => addSkill($('missed').value);
     const { ignore } = await chrome.storage.local.get('ignore');
-    const out = analyze(best.text, resume, years, extra, tab.title, ignore);
+    const { overrides = {} } = await chrome.storage.local.get('overrides');
+    const out = analyze(best.text, resume, years, extra, tab.title, ignore, overrides[tab.url]);
     $('status').textContent = best.rank === 1 ? 'Read the whole page. For a better score, select the job description and click the icon again.' : '';
     $('score').textContent = out.score === null ? '–' : out.score + '%';
     $('ring').style.setProperty('--p', out.score || 0);
@@ -158,7 +159,7 @@ async function run() {
     const label = { proven: 'Used at work', listed: 'Listed only', related: 'Related only', missing: 'No evidence' };
     for (const [id, must] of [['must', true], ['pref', false]]) {
       const list = out.items.filter(i => i.must === must).sort((a, b) => b.core - a.core);
-      for (const i of list) $(id).append(await skillRow(i, label[i.status]));
+      for (const i of list) $(id).append(await skillRow(i, label[i.status], tab.url));
       if (!list.length) $(id).textContent = 'None found';
     }
     $('risks').append(...out.risks.map(t => Object.assign(document.createElement('li'), { textContent: t })));

@@ -53,8 +53,12 @@ const context = () => `ROLE: ${job?.title || 'Role not supplied'}\nCANDIDATE EXP
 
 $('title').textContent = job?.title || 'Career practice';
 
+const past = new Map(((await chrome.storage.local.get('scores')).scores || []).map(s => [s.q, s.score]));
 let history = [];
 let questions = Array.isArray(qsets[job?.url]) && qsets[job?.url].length ? qsets[job.url] : starter;
+// Weak answers come back first, then new questions, then strong ones.
+const priority = q => past.has(q[2]) ? (past.get(q[2]) < 7 ? 0 : 2) : 1;
+questions = [...questions].sort((a, b) => priority(a) - priority(b));
 let at = 0, results = [], pending;
 
 function show(who, text) {
@@ -112,7 +116,10 @@ function assess(answer) {
     `QUESTION (${level}, ${type}): ${q}\nANSWER: ${answer}`,
     text => {
       const m = text.match(/LEVEL:\s*(\w+).*?SCORE:\s*(\d+)/i);
-      if (m) results[at] = { level: m[1], score: Math.min(10, Math.max(0, +m[2])) };
+      if (m) {
+        results[at] = { level: m[1], score: Math.min(10, Math.max(0, +m[2])) };
+        chrome.storage.local.get('scores').then(({ scores = [] }) => chrome.storage.local.set({ scores: [...scores, { q: questions[at][2], ...results[at], date: Date.now() }].slice(-300) }));
+      }
       const done = results.filter(Boolean), counts = {};
       done.forEach(r => counts[r.level] = (counts[r.level] || 0) + 1);
       $('stats').textContent = done.length

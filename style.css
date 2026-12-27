@@ -47,3 +47,5 @@ a.btn{display:inline-block;text-decoration:none;font-weight:600;font-size:13px;c
 a.btn:hover{filter:brightness(1.1)}
 .popup #side{position:fixed;right:0;top:50%;width:22px;height:54px;padding:0;margin:0;border-radius:10px 0 0 10px;z-index:20}
 .popup #side:hover,.popup #side:active{transform:none}.tab #side{display:none}
+header svg{vertical-align:-3px}header button#edit{float:right;margin:-2px 0 0 8px;min-width:34px;padding:4px 8px;border-radius:9px;background:#ffffff1f;border:1px solid #ffffff40;box-shadow:0 3px 0 #0006;line-height:19px}
+button.site{--c:#1f6fd1;--d:#12488c;width:72px;padding:8px 2px;margin-right:6px}button.site small{display:block;font-size:10px;margin-top:3px}

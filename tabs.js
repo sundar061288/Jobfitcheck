@@ -33,7 +33,8 @@ export function showTabs(items, title) {
   const need = (id, go) => () => $(id).value.trim() ? go($(id).value.trim()) : $(id).focus();
   $('li').onclick = need('role', v => open(`https://www.linkedin.com/jobs/search/?keywords=${q(v)}`));
   $('nk').onclick = need('role', v => open(`https://www.google.com/search?q=${q('site:naukri.com ' + v)}`));
-  $('in').onclick = need('role', v => open(`https://in.indeed.com/jobs?q=${q(v)}`));
+  $('hc').onclick = need('role', v => open(`https://hiring.cafe/?searchState=${q(JSON.stringify({ searchQuery: v }))}`));
+  $('go').onclick = need('role', v => open(`https://www.google.com/search?q=${q(v + ' jobs')}`));
   for (const [id, term] of [['about', 'company overview'], ['news', 'latest news'], ['iq', 'interview questions'], ['pay', 'salaries']])
     $(id).onclick = need('company', v => open(`https://www.google.com/search?q=${q(v + ' ' + term)}`));
 }

@@ -74,7 +74,7 @@ Migration|migrations`.split('\n').map(l => {
 const rx = terms => new RegExp(`(?<![a-z0-9])(?:${terms.map(t => t.toLowerCase().replace(/[.*+?^${}()|[\]\\]/g, '\\$&')).join('|')})(?![a-z0-9])`);
 const has = (text, terms) => terms.length > 0 && rx(terms).test(text);
 
-export function analyze(jd, resume, years, extra = '', title = '', ignore = []) {
+export function analyze(jd, resume, years, extra = '', title = '', ignore = [], overrides = {}) {
   const j = jd.toLowerCase(), r = resume.toLowerCase(), head = title.toLowerCase();
   const start = r.search(/(professional|work) experience|employment history/);
   let work = '';
@@ -112,6 +112,11 @@ export function analyze(jd, resume, years, extra = '', title = '', ignore = []) 
   let factor = 1, score = null;
   if (min && mine && mine < min) { factor = Math.max(0.6, mine / min); risks.push(`Asks for at least ${min} years; you have ${mine}.`); }
   if (max && mine >= max + 3) { factor = 0.9; risks.push(`Asks for ${min}–${max} years; you have ${mine}. You may be screened out as too senior or too costly.`); }
+  for (const i of items) if (overrides[i.name]) {
+    i.must = overrides[i.name] === 'must';
+    i.weight = i.must ? 2 : 1;
+    if (!i.must) i.core = false;
+  }
   const gaps = items.filter(i => i.core && i.credit < 0.6);
   if (gaps.length) risks.push(`Core requirements not shown in your resume: ${gaps.map(i => i.name).join(', ')}.`);
   if (items.length >= 4) {

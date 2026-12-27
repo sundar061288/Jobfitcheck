@@ -200,3 +200,11 @@ if (validJob && projects.length) $('info').append(make('h2', 'Add a confirmed pr
   };
   return button;
 }));
+
+$('cv').ondblclick = e => {
+  const line = e.target.closest('.changed');
+  if (!line) return;
+  line.textContent = (line.dataset.type === 'li' ? '• ' : '') + line.title.replace(/^Original: /, '').replace(/^• /, '');
+  line.className = '';
+  line.removeAttribute('title');
+};

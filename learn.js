@@ -2,7 +2,7 @@ const get = async (k, d) => (await chrome.storage.local.get(k))[k] ?? d;
 const make = (tag, props = {}) => Object.assign(document.createElement(tag), props);
 
 // One skill row: resume evidence, your saved example, and "teach it".
-export async function skillRow(i, label) {
+export async function skillRow(i, label, url) {
   const bank = await get('bank', {});
   const d = make('details');
   d.append(make('summary', { textContent: `${i.core ? '★ ' : ''}${i.name} · ${label}${bank[i.name] ? ' · example saved' : ''}`, className: i.status }),
@@ -16,7 +16,12 @@ export async function skillRow(i, label) {
     await chrome.storage.local.set({ ignore: [...await get('ignore', []), i.name] });
     location.reload();
   } });
-  d.append(box, keep, ' ', wrong);
+  const move = make('button', { className: 'ghost', textContent: i.must ? 'Move to preferred' : 'Mark as must-have', onclick: async () => {
+    const all = await get('overrides', {});
+    await chrome.storage.local.set({ overrides: { ...all, [url]: { ...all[url], [i.name]: i.must ? 'pref' : 'must' } } });
+    location.reload();
+  } });
+  d.append(move, box, keep, ' ', wrong);
   return d;
 }
 

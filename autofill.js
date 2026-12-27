@@ -8,12 +8,34 @@ export function fillForm(p) {
     [/current (company|employer)/, p.company], [/current (title|designation|role)|job title/, p.role], [/notice period/, p.notice],
     [/(total|years of).{0,10}experience/, p.years], [/full.?name|^name|your name/, p.name]];
   let count = 0;
+  const rows = text => (text || '').split('\n').filter(l => l.trim()).map(l => l.split('|').map(x => x.trim()));
+  const history = { work: rows(p.work), edu: rows(p.education) };
+  const columns = {
+    work: [[/company|employer|organi[sz]ation/, 0], [/job title|designation|position|^title|^role/, 1], [/^(from|start)( date)?\b|start date|joining date/, 3], [/^(to|end)( date)?\b|end date|relieving/, 4]],
+    edu: [[/school|college|university|institut/, 0], [/degree|qualification/, 1], [/field of study|major|speciali[sz]ation|discipline/, 2], [/^(from|start)( date)?\b|start date/, 3], [/^(to|end)( date)?\b|end date|year of passing|graduation/, 4]]
+  };
+  const seen = {};
+  let section;
+  // Repeated blocks: the nth "Company" field takes the nth job.
+  function fromHistory(el) {
+    const t = (el.labels?.[0]?.textContent || el.getAttribute('aria-label') || el.placeholder || el.name || '').toLowerCase().replace(/[_*-]+/g, ' ').trim();
+    if (!t || /current|desired|expected|reference|referr|salary/.test(t)) return;
+    if (/company|employer|job title|designation/.test(t)) section = 'work';
+    else if (/school|college|university|institut|degree/.test(t)) section = 'edu';
+    const hit = section && columns[section].find(([re]) => re.test(t));
+    if (!hit) return;
+    const key = section + hit[1];
+    const value = history[section][seen[key] = (seen[key] ?? -1) + 1]?.[hit[1]];
+    if (el.type === 'month') { const m = value?.match(/^(\d\d)\/(\d{4})$/); return { value: m ? `${m[2]}-${m[1]}` : '' }; }
+    return { value: el.type === 'date' ? '' : value };
+  }
   for (const el of document.querySelectorAll('input, textarea, select')) {
     const isSelect = el.tagName === 'SELECT';
-    if (!['text', 'email', 'tel', 'url', 'number', 'textarea', 'select-one'].includes(el.type) || el.disabled || el.readOnly || !el.offsetParent) continue;
+    if (!['text', 'email', 'tel', 'url', 'number', 'textarea', 'select-one', 'month'].includes(el.type) || el.disabled || el.readOnly || !el.offsetParent) continue;
+    const past = fromHistory(el);
     if (isSelect ? el.selectedIndex > 0 : el.value) continue;
-    let value;
-    for (const h of [el.labels?.[0]?.textContent, el.getAttribute('aria-label'), el.placeholder, el.name, el.id].filter(Boolean)) {
+    let value = past?.value;
+    if (!past) for (const h of [el.labels?.[0]?.textContent, el.getAttribute('aria-label'), el.placeholder, el.name, el.id].filter(Boolean)) {
       const t = h.toLowerCase().replace(/[_-]+/g, ' ').trim();
       if (/company name|reference|referr|emergency|password|salary|ctc/.test(t)) break;
       value = rules.find(([re]) => re.test(t))?.[1];

@@ -47,6 +47,9 @@ For the active AI flow, resume tailoring, question generation and coach conversa
 ## Project vault
 Record each project once: role, environment, scale, your actions and results. Only confirmed projects go to the coach and cover letter (and so to your AI provider), and can be added to a tailored CV. Editing a project removes its confirmation. They do not change the job score. Drafting from your resume needs an AI provider.
 
+## Home, history and review
+The home page links to every screen. **Skills** lets you move a requirement between must-have and preferred. AI-rewritten CV lines show the original (double-click to restore). Rated interview answers are saved and weak ones repeat first. Autofill can fill repeated work and education blocks; dropdown month and year fields and full dates are left for you. Backups now include your autofill details, so keep them private.
+
 ## Install
 1. Extract the ZIP.
 2. Open `chrome://extensions` and enable **Developer mode**.
