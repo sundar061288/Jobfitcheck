@@ -1,14 +1,15 @@
 {
   "manifest_version": 3,
   "name": "JobFitCheck - Resume vs Job Match",
-  "version": "1.8.0",
+  "version": "1.8.1",
   "description": "Analyse job fit, tailor resumes and practise role-specific interviews and salary conversations.",
   "permissions": [
     "activeTab",
     "scripting",
     "storage",
     "alarms",
-    "sidePanel"
+    "sidePanel",
+    "favicon"
   ],
   "action": {
     "default_popup": "popup.html",

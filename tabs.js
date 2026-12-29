@@ -25,6 +25,9 @@ export function showTabs(items, title) {
     return [el('h2', { textContent: name }), row];
   }));
 
+  // Chrome supplies each site's own icon; nothing is copied into the extension.
+  for (const [id, url] of [['li', 'https://www.linkedin.com'], ['nk', 'https://www.naukri.com'], ['hc', 'https://hiring.cafe'], ['go', 'https://www.google.com']])
+    $(id).firstElementChild.src = `${chrome.runtime?.getURL('/_favicon/') || ''}?pageUrl=${encodeURIComponent(url)}&size=32`;
   const parts = title.split(/\s[|–-]\s/);
   $('role').value = parts[0] || '';
   $('company').value = title.includes('|') && parts.length > 2 ? parts[1] : '';
